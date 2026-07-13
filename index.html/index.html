@@ -1,0 +1,104 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover">
+    <title>Cookie Run OvenBreak: Web Edition</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <div id="orientation-warning">
+        <div class="warning-box">
+            🔄 กรุณาหมุนโทรศัพท์/แท็บเล็ตเป็นแนวตั้ง (Landscape) เพื่อเข้าสู่เกม
+        </div>
+    </div>
+
+    <div id="screen-register" class="screen active">
+        <div class="menu-card">
+            <h1>COOKIE RUN</h1>
+            <p style="color: #ffeb3b; margin-bottom: 20px;">RUN AWAY FROM THE OVEN</p>
+            <input type="text" id="username-input" placeholder="กรอกชื่อคุกกี้ของคุณ..." maxlength="12">
+            <button class="btn-main" id="btn-register">เข้าสู่ระบบ / ลงทะเบียน</button>
+        </div>
+    </div>
+
+    <div id="screen-main" class="screen">
+        <div class="lobby-header">
+            <div id="user-display">คุกกี้: <span id="player-name">Guest</span></div>
+            <div id="coin-display">🪙 <span id="total-coins">0</span></div>
+        </div>
+
+        <div class="char-select-container">
+            <h2>เลือกตัวละครคุกกี้</h2>
+            <div class="char-list">
+                <div class="char-card active" data-color="yellow">
+                    <div class="char-avatar" style="background: #ffeb3b;"></div>
+                    <div class="char-info"><b>สีเหลือง</b><br><small>พุ่งชนตัวใหญ่ ไร้เทียมทาน (คูลดาวน์ 8วิ)</small></div>
+                </div>
+                <div class="char-card" data-color="red">
+                    <div class="char-avatar" style="background: #f44336;"></div>
+                    <div class="char-info"><b>สีแดง</b><br><small>ตัวละครบาลานซ์ (ไม่มีสกิลกดใช้)</small></div>
+                </div>
+                <div class="char-card" data-color="cyan">
+                    <div class="char-avatar" style="background: #00bcd4;"></div>
+                    <div class="char-info"><b>สีฟ้า</b><br><small>ติดตัว: ตายแล้วฟื้นคืนชีพเต็มหลอด อมตะ 7วิ (1ครั้ง)</small></div>
+                </div>
+                <div class="char-card" data-color="green">
+                    <div class="char-avatar" style="background: #4caf50;"></div>
+                    <div class="char-info"><b>สีเขียว</b><br><small>แปลงร่างกล่องยักษ์ ชนไม่พัง เลือดลดช้าลง (คูลดาวน์ 10วิ)</small></div>
+                </div>
+                <div class="char-card" data-color="purple">
+                    <div class="char-avatar" style="background: #9c27b0;"></div>
+                    <div class="char-info"><b>สีม่วง</b><br><small>แดชพุ่งไปข้างหน้า อมตะชั่วขณะ (เก็บได้ 2 สแต็ก คูลดาวน์ 3วิ)</small></div>
+                </div>
+            </div>
+            <button class="btn-main" id="btn-start-game" style="font-size: 24px; padding: 15px 50px;">วิ่งเลย!</button>
+        </div>
+    </div>
+
+    <div id="screen-game" class="screen">
+        <canvas id="gameCanvas"></canvas>
+
+        <div class="game-ui-top">
+            <div class="ui-left">
+                <div class="hp-container">
+                    <div id="hp-bar"></div>
+                </div>
+                <div class="shield-container">
+                    <div class="shield-stacks" id="shield-stacks-box">
+                        </div>
+                    <div class="cooldown-bar-bg"><div id="shield-cooldown-fill"></div></div>
+                </div>
+            </div>
+
+            <div class="ui-right">
+                <div class="score-box">ระยะทาง: <span id="ingame-score">0</span> ม.</div>
+                <div class="coin-box">🪙 <span id="ingame-coins">0</span></div>
+            </div>
+        </div>
+
+        <div id="mobile-controls">
+            <div class="control-left">
+                <div class="touch-btn" id="touch-jump">JUMP<br><small>กระโดด</small></div>
+                <div class="touch-btn" id="touch-skill">SKILL<br><small id="skill-stack-txt"></small></div>
+            </div>
+            <div class="control-right">
+                <div class="touch-btn" id="touch-crouch">SLIDE<br><small>หมอบ</small></div>
+            </div>
+        </div>
+    </div>
+
+    <div id="screen-gameover" class="screen">
+        <div class="menu-card text-center">
+            <h1 style="color: #f44336; text-shadow: 2px 2px 0px #000;">อบเสร็จสิ้น! (Game Over)</h1>
+            <p class="result-txt">ระยะทางที่ทำได้: <span id="final-score">0</span> เมตร</p>
+            <p class="result-txt">เหรียญที่เก็บได้: 🪙 <span id="final-coins">0</span></p>
+            <button class="btn-main" id="btn-back-to-main">กลับหน้าหลัก (Main Menu)</button>
+        </div>
+    </div>
+
+    <script src="controls.js"></script>
+    <script src="game.js"></script>
+</body>
+</html>

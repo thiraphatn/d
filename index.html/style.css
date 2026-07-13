@@ -1,0 +1,232 @@
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    user-select: none;
+    -webkit-user-select: none;
+    touch-action: none; /* ป้องกันการซูมและดับเบิ้ลแท็บบน iOS */
+}
+
+body, html {
+    width: 100%;
+    height: 100%;
+    background-color: #1a0f00;
+    font-family: 'Arial', sans-serif;
+    overflow: hidden;
+}
+
+/* ระบบตรวจสอบและบังคับทางอ้อมให้เปิดแนวนอนบน Mobile */
+#orientation-warning {
+    display: none;
+    position: fixed;
+    top:0; left:0; width:100%; height:100%;
+    background: rgba(20, 10, 0, 0.98);
+    z-index: 9999;
+    justify-content: center;
+    align-items: center;
+    color: #fff;
+    padding: 20px;
+}
+.warning-box {
+    text-align: center;
+    font-size: 20px;
+    font-weight: bold;
+    border: 3px dashed #ff9800;
+    padding: 30px;
+    border-radius: 15px;
+}
+@media screen and (orientation: portrait) {
+    /* ถ้าเป็นแนวตั้ง บนหน้าจอมือถือจะแสดงตัวเตือนทันที */
+    #orientation-warning { display: flex; }
+}
+
+/* การจัดการหน้าต่าง Screen切替 */
+.screen {
+    position: absolute;
+    top: 0; left: 0;
+    width: 100%; height: 100%;
+    display: none;
+    background: linear-gradient(135deg, #2c1a04 0%, #5c3a21 100%);
+    justify-content: center;
+    align-items: center;
+    flex-direction: column;
+}
+.screen.active { display: flex; }
+
+/* กล่องเมนู */
+.menu-card {
+    background: rgba(0, 0, 0, 0.6);
+    padding: 40px;
+    border-radius: 20px;
+    border: 4px solid #8d6e63;
+    text-align: center;
+    box-shadow: 0 10px 20px rgba(0,0,0,0.5);
+    max-width: 90%;
+    width: 450px;
+}
+h1 { color: #fff; font-size: 42px; text-shadow: 3px 3px 0px #e65100; margin-bottom: 5px; }
+h2 { color: #fff; margin-bottom: 15px; text-shadow: 2px 2px 0px #000;}
+
+input[type="text"] {
+    width: 100%;
+    padding: 12px;
+    font-size: 18px;
+    border-radius: 10px;
+    border: 3px solid #ff9800;
+    text-align: center;
+    margin-bottom: 20px;
+    outline: none;
+}
+
+.btn-main {
+    background: linear-gradient(to bottom, #ffeb3b, #f57f17);
+    border: 3px solid #fff;
+    border-radius: 12px;
+    color: #3e2723;
+    padding: 10px 25px;
+    font-size: 18px;
+    font-weight: bold;
+    cursor: pointer;
+    box-shadow: 0 5px 0px #bf360c;
+    transition: 0.1s;
+}
+.btn-main:active {
+    transform: translateY(3px);
+    box-shadow: 0 2px 0px #bf360c;
+}
+
+/* โครงสร้าง Lobby เลือกตัวละคร */
+.lobby-header {
+    position: absolute;
+    top: 15px; left: 20px; right: 20px;
+    display: flex;
+    justify-content: space-between;
+    color: #fff;
+    font-size: 22px;
+    font-weight: bold;
+    text-shadow: 2px 2px 0px #000;
+}
+.char-select-container {
+    width: 90%;
+    max-width: 800px;
+    background: rgba(0,0,0,0.5);
+    border-radius: 15px;
+    padding: 20px;
+    text-align: center;
+}
+.char-list {
+    display: flex;
+    gap: 10px;
+    overflow-x: auto;
+    padding: 15px 5px;
+    margin-bottom: 15px;
+}
+.char-card {
+    flex: 1;
+    min-width: 140px;
+    background: #4e342e;
+    border: 3px solid #3e2723;
+    border-radius: 10px;
+    padding: 10px;
+    cursor: pointer;
+    color: #fff;
+    transition: 0.2s;
+}
+.char-card.active {
+    border-color: #ffeb3b;
+    background: #6d4c41;
+    transform: scale(1.05);
+}
+.char-avatar {
+    width: 50px; height: 50px;
+    margin: 0 auto 10px auto;
+    border-radius: 12px;
+    border: 2px solid #fff;
+}
+.char-info { font-size: 12px; line-height: 1.4; }
+
+/* ส่วนแสดงผลข้อมูในสนามแข่ง */
+#gameCanvas {
+    width: 100%; height: 100%;
+    display: block;
+    background: #3e2723;
+}
+.game-ui-top {
+    position: absolute;
+    top: 15px; left: 15px; right: 15px;
+    display: flex;
+    justify-content: space-between;
+    pointer-events: none;
+}
+.ui-left { display: flex; flex-direction: column; gap: 8px; }
+.hp-container {
+    width: 250px; height: 24px;
+    background: rgba(0,0,0,0.6);
+    border: 2px solid #fff;
+    border-radius: 12px;
+    overflow: hidden;
+}
+#hp-bar {
+    width: 100%; height: 100%;
+    background: linear-gradient(to right, #4caf50, #8bc34a);
+    transition: width 0.1s ease;
+}
+.shield-container { display: flex; align-items: center; gap: 10px; }
+.shield-stacks { display: flex; gap: 5px; }
+.shield-dot {
+    width: 18px; height: 18px;
+    border-radius: 50%;
+    background: #424242;
+    border: 2px solid #fff;
+}
+.shield-dot.active {
+    background: #00ffff;
+    box-shadow: 0 0 8px #00ffff;
+}
+.cooldown-bar-bg {
+    width: 80px; height: 8px;
+    background: rgba(0,0,0,0.5);
+    border-radius: 4px;
+    overflow: hidden;
+}
+#shield-cooldown-fill { width: 0%; height: 100%; background: #00ffff; }
+
+.ui-right {
+    background: rgba(0,0,0,0.5);
+    padding: 10px 15px;
+    border-radius: 10px;
+    color: #fff;
+    font-weight: bold;
+    font-size: 18px;
+    text-shadow: 1px 1px 0px #000;
+    text-align: right;
+}
+
+/* ปุ่มควบคุมอินเตอร์เฟสสำหรับทัชสกรีน */
+#mobile-controls {
+    position: absolute;
+    bottom: 15px; left: 0; width: 100%;
+    display: none; /* เปิดใช้งานเมื่อตรวจพบอุปกรณ์พกพา */
+    justify-content: space-between;
+    padding: 0 30px;
+}
+.control-left { display: flex; gap: 20px; }
+.touch-btn {
+    width: 85px; height: 85px;
+    background: rgba(255, 255, 255, 0.25);
+    border: 3px solid #fff;
+    border-radius: 50%;
+    color: #fff;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    font-weight: bold;
+    font-size: 16px;
+    text-shadow: 1px 1px 2px #000;
+    box-shadow: 0 4px 10px rgba(0,0,0,0.3);
+}
+.touch-btn:active { background: rgba(255, 255, 255, 0.5); }
+.touch-btn small { font-size: 10px; margin-top: 2px; }
+
+.result-txt { color: #fff; font-size: 20px; margin: 15px 0; font-weight: bold;}
